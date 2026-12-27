@@ -1,0 +1,93 @@
+{
+  "style": "product",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "shots": [
+    {
+      "start": 0.0,
+      "hit": 2.40,
+      "phrase": "दस साल पहले भी एक बिस्कुट का पैकेट दस रुपये का था।",
+      "action": "Hero miniature biscuit packet rests on warm walnut table beside a gleaming brass ₹10 coin; soft window light glides across foil wrapper."
+    },
+    {
+      "start": 4.13,
+      "hit": 4.95,
+      "phrase": "आज भी दस रुपये का है।",
+      "action": "Price tag flips smoothly to reveal TODAY · ₹10 with the same bold brass coin gleaming in the foreground."
+    },
+    {
+      "start": 5.72,
+      "hit": 8.40,
+      "phrase": "आटा, चीनी और तेल सब महंगे हो गए, तो कंपनी को नुकसान क्यों नहीं होता?",
+      "action": "Ingredient trio (flour bowl, sugar jar, oil bottle) enters around the packet with rising terracotta cost arrows."
+    },
+    {
+      "start": 11.19,
+      "hit": 12.90,
+      "phrase": "इस पैकेट को तराजू पर रखकर देखो।",
+      "action": "Camera slides to a miniature tabletop scale; the biscuit packet lowers cleanly onto the brass weighing pan."
+    },
+    {
+      "start": 14.18,
+      "hit": 16.50,
+      "phrase": "कीमत वहीं है, पर वजन धीरे-धीरे कम हो गया।",
+      "action": "Overhead 3/4 view shows the ₹10 coin fixed while the biscuit packet physically slims down along the wrapper seam."
+    },
+    {
+      "start": 18.26,
+      "hit": 20.10,
+      "phrase": "मान लो अस्सी ग्राम से घटकर पैंसठ ग्राम रह गया।",
+      "action": "Side-by-side comparison: 80g taller packet on the left and slimmer 65g packet on the right with bold brass gram tags."
+    },
+    {
+      "start": 21.75,
+      "hit": 22.85,
+      "phrase": "इसी को श्रिंकफ्लेशन कहते हैं।",
+      "action": "3D gold title SHRINKFLATION locks above the shrinking packet pair under warm rim light."
+    },
+    {
+      "start": 24.49,
+      "hit": 27.45,
+      "phrase": "पर क्या सिर्फ वजन कम करना काफी है? नहीं।",
+      "action": "Dramatic push-in to the 65g packet; on 'nahi' camera pulls back slightly as a subtle brass cross-bar marks it incomplete."
+    },
+    {
+      "start": 27.91,
+      "hit": 30.80,
+      "phrase": "बड़ा सीक्रेट है पतली पैकेजिंग, सस्ता ट्रांसपोर्ट और करोड़ों पैकेट का स्केल।",
+      "action": "Three miniature secret props line up in perspective: metallic foil roll, stacked terracotta crates, and a row of crisp packets."
+    },
+    {
+      "start": 33.88,
+      "hit": 35.80,
+      "phrase": "मार्जिन कम है, पर वॉल्यूम से पूरा खेल बन जाता है।",
+      "action": "High overhead shot reveals a multiplying grid of miniature packets filling the warm wood table like a factory shelf."
+    },
+    {
+      "start": 37.92,
+      "hit": 40.30,
+      "phrase": "अगली बार दस का पैकेट लो, तो ग्राम जरूर देखना।",
+      "action": "Hero pullback of the gleaming ₹10 biscuit packet beside the brass scale displaying 65g and bold GRAM DEKHO payoff."
+    }
+  ],
+  "captions": [
+    [0.14, 3.88, "10 saal pehle bhi ₹10 ka tha", "₹10"],
+    [4.38, 5.48, "Aaj bhi ₹10 ka hai", "₹10"],
+    [5.96, 8.80, "Aata, cheeni, tel MEHENGE ho gaye", "MEHENGE"],
+    [9.18, 10.98, "Toh nuksaan kyun nahi?"],
+    [11.40, 13.96, "Packet ko TARAAZU par rakho", "TARAAZU"],
+    [14.40, 18.04, "Keemat wahi, wazan KAM ho gaya", "KAM"],
+    [18.48, 21.54, "Maan lo 80g → 65g reh gaya", "65g"],
+    [21.96, 23.78, "Isi ko SHRINKFLATION kehte hain", "SHRINKFLATION"],
+    [24.76, 26.84, "Kya sirf wazan kam karna kaafi hai?"],
+    [27.18, 27.74, "NAHI", "NAHI"],
+    [28.08, 30.34, "Patli PACKAGING roll,", "PACKAGING"],
+    [30.60, 32.06, "sasta TRANSPORT", "TRANSPORT"],
+    [32.22, 33.66, "aur karodon ka SCALE", "SCALE"],
+    [34.10, 35.00, "Margin kam hai,"],
+    [35.32, 37.72, "par VOLUME se khel banta hai", "VOLUME"],
+    [38.12, 39.80, "Agli baar ₹10 ka packet lo,"],
+    [40.00, 41.26, "toh GRAM zaroor dekhna", "GRAM"]
+  ]
+}

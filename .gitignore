@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+proof/
+motion/
+frames/
+frames_raw/
+frames_seq/
+check.mp4
+final.mp4
+voiceover_src.mp3
+*.log

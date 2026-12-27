@@ -1,0 +1,39 @@
+﻿[Script Info]
+
+ScriptType: v4.00+
+
+PlayResX: 1080
+
+PlayResY: 1920
+
+ScaledBorderAndShadow: yes
+
+WrapStyle: 0
+
+[V4+ Styles]
+
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+
+Style: VO,DejaVu Sans,75,&H00FFFFFF,&H00FFFFFF,&H00141014,&H70000000,-1,0,0,0,100,100,0,0,1,4.9,2.45,2,130,130,432,1
+
+[Events]
+
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+
+Dialogue: 0,0:00:00.14,0:00:03.88,VO,,0,0,0,,10 saal pehle bhi {\c&H47C7FF&\fscx113\fscy113}₹10{\r} ka tha
+Dialogue: 0,0:00:04.38,0:00:05.48,VO,,0,0,0,,Aaj bhi {\c&H47C7FF&\fscx113\fscy113}₹10{\r} ka hai
+Dialogue: 0,0:00:05.96,0:00:08.80,VO,,0,0,0,,Aata, cheeni, tel {\c&H47C7FF&\fscx113\fscy113}MEHENGE{\r} ho gaye
+Dialogue: 0,0:00:09.18,0:00:10.98,VO,,0,0,0,,Toh nuksaan kyun nahi?
+Dialogue: 0,0:00:11.40,0:00:13.96,VO,,0,0,0,,Packet ko {\c&H47C7FF&\fscx113\fscy113}TARAAZU{\r} par rakho
+Dialogue: 0,0:00:14.40,0:00:18.04,VO,,0,0,0,,Keemat wahi, wazan {\c&H47C7FF&\fscx113\fscy113}KAM{\r} ho gaya
+Dialogue: 0,0:00:18.48,0:00:21.54,VO,,0,0,0,,Maan lo 80g → {\c&H47C7FF&\fscx113\fscy113}65g{\r} reh gaya
+Dialogue: 0,0:00:21.96,0:00:23.78,VO,,0,0,0,,Isi ko {\c&H47C7FF&\fscx113\fscy113}SHRINKFLATION{\r} kehte hain
+Dialogue: 0,0:00:24.76,0:00:26.84,VO,,0,0,0,,Kya sirf wazan kam karna kaafi hai?
+Dialogue: 0,0:00:27.18,0:00:27.74,VO,,0,0,0,,{\c&H47C7FF&\fscx113\fscy113}NAHI{\r}
+Dialogue: 0,0:00:28.08,0:00:30.34,VO,,0,0,0,,Patli {\c&H47C7FF&\fscx113\fscy113}PACKAGING{\r} roll,
+Dialogue: 0,0:00:30.60,0:00:32.06,VO,,0,0,0,,sasta {\c&H47C7FF&\fscx113\fscy113}TRANSPORT{\r}
+Dialogue: 0,0:00:32.22,0:00:33.66,VO,,0,0,0,,aur karodon ka {\c&H47C7FF&\fscx113\fscy113}SCALE{\r}
+Dialogue: 0,0:00:34.10,0:00:35.00,VO,,0,0,0,,Margin kam hai,
+Dialogue: 0,0:00:35.32,0:00:37.72,VO,,0,0,0,,par {\c&H47C7FF&\fscx113\fscy113}VOLUME{\r} se khel banta hai
+Dialogue: 0,0:00:38.12,0:00:39.80,VO,,0,0,0,,Agli baar ₹10 ka packet lo,
+Dialogue: 0,0:00:40.00,0:00:41.26,VO,,0,0,0,,toh {\c&H47C7FF&\fscx113\fscy113}GRAM{\r} zaroor dekhna

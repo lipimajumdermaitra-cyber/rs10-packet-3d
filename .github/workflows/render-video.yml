@@ -1,0 +1,272 @@
+name: Render Rs10 Packet 3D Explainer (60fps)
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "preview (framing proof) or fast (60fps Cycles MP4)"
+        required: true
+        default: "fast"
+        type: choice
+        options:
+          - preview
+          - fast
+      step:
+        description: "Render every Nth 30fps frame (2 = 15 unique Cycles fps -> smooth 60fps)"
+        required: false
+        default: "2"
+        type: string
+      pct:
+        description: "Render resolution % (upscaled cleanly via Lanczos to 1080x1920)"
+        required: false
+        default: "50"
+        type: string
+      samples:
+        description: "Cycles samples per frame"
+        required: false
+        default: "8"
+        type: string
+      out_fps:
+        description: "Output video frame rate"
+        required: false
+        default: "60"
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  BLENDER_VERSION: "4.2.3"
+
+jobs:
+  render-preview:
+    if: ${{ github.event.inputs.mode == 'preview' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        shot: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install system deps
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends xz-utils libx11-6 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libice6 libgl1 libglu1-mesa libegl1
+
+      - name: Cache Blender ${{ env.BLENDER_VERSION }}
+        id: cache-blender
+        uses: actions/cache@v4
+        with:
+          path: /tmp/blender
+          key: blender-${{ env.BLENDER_VERSION }}-linux-x64
+
+      - name: Download Blender
+        if: steps.cache-blender.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p /tmp/blender
+          curl -fsSL "https://download.blender.org/release/Blender4.2/blender-${BLENDER_VERSION}-linux-x64.tar.xz" \
+            | tar -xJ --strip-components=1 -C /tmp/blender
+
+      - name: Render preview for shot ${{ matrix.shot }}
+        run: |
+          /tmp/blender/blender -b --factory-startup --python-exit-code 1 \
+            -P stage.py -- . preview ${{ matrix.shot }}
+
+      - name: Upload shot preview frames
+        uses: actions/upload-artifact@v4
+        with:
+          name: proof-shot-${{ matrix.shot }}
+          path: proof/*.png
+          retention-days: 7
+
+  collect-preview:
+    if: ${{ github.event.inputs.mode == 'preview' }}
+    needs: render-preview
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download all preview frames
+        uses: actions/download-artifact@v4
+        with:
+          pattern: proof-shot-*
+          merge-multiple: true
+          path: proof
+
+      - name: Build contact sheet
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends python3-pil
+          python3 - <<'EOF'
+          from pathlib import Path
+          from PIL import Image, ImageDraw
+          files = sorted(Path("proof").glob("*.png"))
+          print(f"Found {len(files)} preview images")
+          if not files:
+              raise SystemExit("No preview images rendered!")
+          cols = 6
+          rows = (len(files) + cols - 1) // cols
+          sample = Image.open(files[0])
+          tw, th = 270, int(270 * sample.height / sample.width)
+          sheet = Image.new("RGB", (cols * tw, rows * th), (18, 18, 22))
+          draw = ImageDraw.Draw(sheet)
+          for i, p in enumerate(files):
+              im = Image.open(p).resize((tw, th), Image.LANCZOS)
+              x, y = (i % cols) * tw, (i // cols) * th
+              sheet.paste(im, (x, y))
+              draw.rectangle([x, y, x + 78, y + 20], fill=(0, 0, 0))
+              draw.text((x + 4, y + 4), p.stem, fill=(255, 220, 120))
+          sheet.save("preview_sheet.png")
+          print(f"Saved preview_sheet.png ({sheet.size})")
+          EOF
+
+      - name: Upload preview contact sheet
+        uses: actions/upload-artifact@v4
+        with:
+          name: preview-sheet
+          path: preview_sheet.png
+          retention-days: 7
+
+  fast-shot:
+    if: ${{ github.event.inputs.mode == 'fast' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shot: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install system deps
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends xz-utils libx11-6 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libice6 libgl1 libglu1-mesa libegl1
+
+      - name: Cache Blender ${{ env.BLENDER_VERSION }}
+        id: cache-blender
+        uses: actions/cache@v4
+        with:
+          path: /tmp/blender
+          key: blender-${{ env.BLENDER_VERSION }}-linux-x64
+
+      - name: Download Blender
+        if: steps.cache-blender.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p /tmp/blender
+          curl -fsSL "https://download.blender.org/release/Blender4.2/blender-${BLENDER_VERSION}-linux-x64.tar.xz" \
+            | tar -xJ --strip-components=1 -C /tmp/blender
+
+      - name: Render Cycles keyframes for shot ${{ matrix.shot }}
+        run: |
+          PYTHONPATH=. /tmp/blender/blender -b --factory-startup --python-exit-code 1 \
+            -P render_fast.py -- . ${{ matrix.shot }} \
+            "${{ github.event.inputs.step || '2' }}" \
+            "${{ github.event.inputs.pct || '50' }}" \
+            "${{ github.event.inputs.samples || '8' }}"
+
+      - name: Upload shot keyframes
+        uses: actions/upload-artifact@v4
+        with:
+          name: fast-shot-${{ matrix.shot }}
+          path: frames_raw/*.png
+          retention-days: 7
+
+  mux-fast:
+    if: ${{ github.event.inputs.mode == 'fast' }}
+    needs: fast-shot
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ffmpeg, fonts & Pillow
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core python3-pil
+
+      - name: Download all shot keyframes
+        uses: actions/download-artifact@v4
+        with:
+          pattern: fast-shot-*
+          merge-multiple: true
+          path: frames_raw
+
+      - name: Blend to exact 60fps, upscale to 1080x1920 & mux voice + captions
+        env:
+          OUT_FPS: ${{ github.event.inputs.out_fps || '60' }}
+        run: |
+          python3 - <<'EOF'
+          import json, os, shutil, subprocess
+          from pathlib import Path
+          from PIL import Image
+
+          t = json.loads(Path("timeline.json").read_text(encoding="utf-8"))
+          src_fps, w, h, secs = t["fps"], t["width"], t["height"], t["seconds"]
+          out_fps = int(os.environ.get("OUT_FPS", "60"))
+          scale_f = out_fps / src_fps
+          total_out = round(secs * out_fps)
+
+          raw = sorted(Path("frames_raw").glob("*.png"))
+          print(f"Downloaded {len(raw)} Cycles keyframes | source={src_fps}fps -> output={out_fps}fps ({total_out} frames)")
+          if not raw:
+              raise SystemExit("No keyframes found!")
+
+          kf = {int(p.stem): p for p in raw}
+          keys = sorted(kf.keys())
+
+          out = Path("frames_seq")
+          out.mkdir(exist_ok=True)
+          cache = {}
+          def load_im(idx):
+              if idx not in cache:
+                  if len(cache) > 6:
+                      cache.pop(next(iter(cache)))
+                  cache[idx] = Image.open(kf[idx]).convert("RGB")
+              return cache[idx]
+
+          # Map each output frame at out_fps to continuous source frame inside its shot
+          for out_i in range(total_out):
+              src_pos = out_i / scale_f
+              src_fr = min(t["count"] - 1, int(src_pos))
+              # Find containing shot
+              shot = next((s for s in t["shots"] if s["lo"] <= src_fr < s["hi"]), t["shots"][-1])
+              lo, hi = shot["lo"], shot["hi"]
+              sk = [k for k in keys if lo <= k < hi]
+              pos = max(lo, min(hi - 1, src_pos))
+              prev_k = max((k for k in sk if k <= pos), default=sk[0])
+              next_k = min((k for k in sk if k >= pos), default=sk[-1])
+              dst = out / f"{out_i:06}.png"
+              if prev_k == next_k:
+                  shutil.copy2(kf[prev_k], dst)
+              else:
+                  alpha = max(0.0, min(1.0, (pos - prev_k) / (next_k - prev_k)))
+                  im = Image.blend(load_im(prev_k), load_im(next_k), alpha)
+                  im.save(dst)
+
+          print(f"Prepared {len(list(out.glob('*.png')))} PNGs at {out_fps}fps")
+
+          cmd = [
+              "ffmpeg", "-v", "error", "-xerror", "-y",
+              "-framerate", str(out_fps), "-start_number", "0",
+              "-i", "frames_seq/%06d.png",
+              "-i", "voice.wav",
+              "-map", "0:v:0", "-map", "1:a:0",
+              "-vf", f"scale={w}:{h}:flags=lanczos,ass=text.ass",
+              "-t", f"{total_out / out_fps:.8f}",
+              "-c:v", "libx264", "-preset", "medium", "-crf", "18",
+              "-pix_fmt", "yuv420p",
+              "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+              "-movflags", "+faststart",
+              "final.mp4",
+          ]
+          subprocess.run(cmd, check=True)
+          probe = subprocess.check_output(
+              ["ffprobe", "-v", "error", "-show_entries", "format=duration,size", "-show_entries", "stream=r_frame_rate,nb_frames,codec_type", "-of", "json", "final.mp4"],
+              text=True
+          )
+          print("Muxed final.mp4:", probe)
+          EOF
+
+      - name: Upload final.mp4
+        uses: actions/upload-artifact@v4
+        with:
+          name: rs10-packet-60fps-final-mp4
+          path: final.mp4
+          retention-days: 14
