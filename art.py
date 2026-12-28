@@ -408,9 +408,9 @@ def build(s):
 
         setup_window_lights((0, 0, 1.05))
         tgt = empty_at("Focus", (0, 0.1, 0.95))
-        pose(cam, 0.0, pos=(0.35, -7.2, 2.95), target=(0, 0.1, 0.95))
-        pose(cam, 1.0, pos=(-0.25, -6.4, 2.55), target=(0, 0.1, 1.05))
-        focus_on(tgt, lens_mm=42, fstop=5.0)
+        pose(cam, 0.0, pos=(0.25, -8.3, 3.05), target=(0, 0.1, 0.98))
+        pose(cam, 1.0, pos=(-0.20, -7.6, 2.75), target=(0, 0.1, 1.05))
+        focus_on(tgt, lens_mm=40, fstop=5.0)
 
     # Shot 3: Biscuit packet lowers smoothly onto brass weighing scale
     elif idx == 3:
@@ -509,10 +509,10 @@ def build(s):
 
         setup_window_lights((0, 0, 0.95))
         tgt = empty_at("Focus", (0, 0.0, 0.82))
-        pose(cam, 0.0, pos=(-1.15, -6.8, 2.55), target=(-0.6, 0, 0.72))
-        pose(cam, 0.5, pos=(0.0, -7.2, 2.75), target=(0.0, 0.1, 0.82))
-        pose(cam, 1.0, pos=(1.05, -6.6, 2.50), target=(0.6, 0, 0.82))
-        focus_on(tgt, lens_mm=40, fstop=5.0)
+        pose(cam, 0.0, pos=(-0.45, -8.4, 2.75), target=(-0.15, 0, 0.78))
+        pose(cam, 0.5, pos=(0.0, -8.6, 2.85), target=(0.0, 0.1, 0.82))
+        pose(cam, 1.0, pos=(0.45, -8.2, 2.70), target=(0.15, 0, 0.82))
+        focus_on(tgt, lens_mm=38, fstop=5.2)
 
     # Shot 9: High overhead view — multiplying packet volume grid
     elif idx == 9:
